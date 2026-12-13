@@ -4,6 +4,10 @@
 
 線上網址：<https://gift-zhuyin.pages.dev/>
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/lazyjerry/gift-zhuyin)
+
+![第三步：產生給主揪的文字](docs/screenshots/step3-desktop.png)
+
 ## 功能
 
 精靈式三步驟：
@@ -13,6 +17,16 @@
 3. 產生 `{綽號} 想要的禮物是：{開頭注音}！`，可一鍵複製給主揪，並提示自己記下實際禮物名稱。
 
 字典查不到的罕用字會原樣保留，並在結果下方提醒。
+
+## 截圖
+
+| 1. 輸入綽號 | 2. 輸入禮物名稱 |
+|---|---|
+| ![第一步：輸入綽號](docs/screenshots/step1-desktop.png) | ![第二步：輸入禮物名稱](docs/screenshots/step2-desktop.png) |
+
+| 3. 複製給主揪（桌機） | 3. 複製給主揪（手機） |
+|---|---|
+| ![第三步桌機版](docs/screenshots/step3-desktop.png) | ![第三步手機版](docs/screenshots/step3-mobile.png) |
 
 ## 隱私
 
@@ -40,10 +54,22 @@ npm run dict:build -- <zhuyin-dict.txt 路徑> site/data/initials-dict.txt
 
 ## 部署
 
-Cloudflare Pages，輸出目錄為 `site/`：
+### 一鍵部署
+
+按上方的「Deploy to Cloudflare」按鈕，Cloudflare 會把這個 repo 複製到你的 GitHub 帳號，並以 Workers 靜態資產部署 `site/`（設定在 `wrangler.jsonc`），之後推送到 main 就會自動重新部署。不需要建置指令與任何密鑰。
+
+### 手動部署
+
+部署成 Workers 靜態資產：
 
 ```sh
-npx wrangler pages deploy --project-name gift-zhuyin --branch main
+npx wrangler deploy
+```
+
+部署到 Cloudflare Pages 時要明確指定目錄，因為 `wrangler.jsonc` 是 Workers 格式：
+
+```sh
+npx wrangler pages deploy site --project-name <專案名稱> --branch main
 ```
 
 ## 專案結構
