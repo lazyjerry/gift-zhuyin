@@ -1,0 +1,11 @@
+{
+  "name": "gift-zhuyin",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "dict:build": "node scripts/build-dict.mjs"
+  }
+}
