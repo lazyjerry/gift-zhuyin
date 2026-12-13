@@ -1,5 +1,5 @@
 // jerry-ui.js — Jerry 風格元件庫的共用互動（固定檔，整檔複製到專案，不在專案內修改）
-// 版本：2.3.0　索引：templates/index.md
+// 版本：2.4.0　索引：templates/index.md
 // 全部是漸進增強：沒有 JS 時頁面仍可閱讀與操作。
 (() => {
   // D1 對話框：<head> 已用內嵌腳本加上 has-dialog；這裡補一次，避免漏貼。
@@ -92,6 +92,35 @@
         button.textContent = "無法複製";
       }
       setTimeout(() => { button.textContent = label; }, 1500);
+    });
+  });
+
+  // F6 結果區分享鈕：button[data-share="結果區 id"] 開啟系統分享面板；不支援分享或分享失敗時改為複製。
+  // 使用者關掉分享面板（AbortError）不算失敗，不再複製。
+  document.querySelectorAll("[data-share]").forEach((button) => {
+    const label = button.textContent;
+    const flash = (text) => {
+      button.textContent = text;
+      setTimeout(() => { button.textContent = label; }, 1500);
+    };
+    button.addEventListener("click", async () => {
+      const target = document.getElementById(button.dataset.share);
+      const text = target ? target.textContent.trim() : "";
+      if (!text) return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ text });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        flash("已複製");
+      } catch {
+        flash("無法分享");
+      }
     });
   });
 

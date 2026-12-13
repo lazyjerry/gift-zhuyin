@@ -1,4 +1,4 @@
-// 三步精靈：綽號 → 禮物 → 複製給主揪。所有資料只存在頁面記憶體，關閉即消失。
+// 三步精靈：綽號 → 禮物 → 分享給主揪。所有資料只存在頁面記憶體，關閉即消失。
 import { parseDict, toInitials, buildMessage } from "./lib/initials.js";
 
 const $ = (id) => document.getElementById(id);
@@ -69,11 +69,11 @@ $("step2-form").addEventListener("submit", async (event) => {
   JerryUI.setStatus(
     $("step3-status"),
     result.unmapped.length
-      ? `「${result.unmapped.join("、")}」查不到注音，已保留原字；請確認後再複製給主揪`
-      : "請把上面的文字複製給主揪",
+      ? `「${result.unmapped.join("、")}」查不到注音，已保留原字；請確認後再分享給主揪`
+      : "請把上面的文字分享給主揪",
     result.unmapped.length ? "error" : "ok",
   );
-  show(2, steps[2].querySelector("[data-copy]"));
+  show(2, steps[2].querySelector("[data-share]"));
 });
 
 $("step3-back").addEventListener("click", () => show(1, gift));
