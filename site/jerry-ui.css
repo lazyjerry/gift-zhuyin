@@ -1,7 +1,7 @@
 /*
  * jerry-ui.css — Jerry 風格元件庫（固定樣式，整檔複製到專案，不在專案內修改）
  *
- * 版本：2.4.0
+ * 版本：2.5.0
  * 索引：templates/index.md（元件編號、頁型、硬規則）
  *
  * 外觀只有一套：
@@ -363,6 +363,7 @@ main > :last-child { margin-bottom: 0; }
 
 /* ===== F6 結果區 ===== */
 .result-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.result-head .actions { margin-top: 0; justify-content: flex-end; }
 .result { display: block; min-height: 62px; padding: var(--space-3) 14px; color: var(--ink); background: var(--white); border: var(--line); border-left: var(--accent-bar) solid var(--accent); font-weight: 750; line-height: 1.55; overflow-wrap: anywhere; }
 .result.is-code { font: var(--fw-bold) var(--fs-xl)/1.5 var(--mono); white-space: pre-wrap; word-break: break-all; }
 .result:empty::before { content: attr(data-empty); color: var(--muted); font: 500 var(--fs-sm)/1.5 var(--font); }

@@ -75,7 +75,7 @@ $("step2-form").addEventListener("submit", async (event) => {
     $("step3-status"),
     result.unmapped.length
       ? `「${result.unmapped.join("、")}」查不到注音，已保留原字；請確認後再分享給主揪`
-      : "請把上面的文字分享給主揪",
+      : "請把上面的文字分享或複製給主揪",
     result.unmapped.length ? "error" : "ok",
   );
   show(2, steps[2].querySelector("[data-share]"));
