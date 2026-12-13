@@ -6,7 +6,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/lazyjerry/gift-zhuyin)
 
-![第三步：分享給主揪的文字](docs/screenshots/step3-desktop.png)
+![操作示範：輸入綽號與禮物、產生開頭注音、複製給主揪、安裝教學](docs/screenshots/demo.gif)
 
 ## 功能
 
