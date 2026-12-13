@@ -18,7 +18,7 @@
 
 字典查不到的罕用字會原樣保留，並在結果下方提醒。
 
-可安裝成 PWA（App 名稱「交換禮物工具」），安裝後離線也能轉換。
+可安裝成 PWA（App 名稱「交換禮物工具」），安裝後離線也能轉換。`/install` 是安裝教學頁，依 iPhone／iPad、Android、電腦切到對應步驟，在 LINE 等 App 內建瀏覽器開啟時提醒改用瀏覽器；瀏覽器支援時直接顯示「安裝 App」按鈕。
 
 ## 截圖
 
@@ -29,6 +29,10 @@
 | 3. 分享給主揪（桌機） | 3. 分享給主揪（手機） |
 |---|---|
 | ![第三步桌機版](docs/screenshots/step3-desktop.png) | ![第三步手機版](docs/screenshots/step3-mobile.png) |
+
+| 安裝教學（手機） |
+|---|
+| ![安裝教學手機版](docs/screenshots/install-mobile.png) |
 
 ## 隱私
 
@@ -85,7 +89,9 @@ npx wrangler pages deploy site --project-name <專案名稱> --branch main
 
 ```text
 site/
-  index.html          頁面（Jerry UI 元件）
+  index.html          工具頁（Jerry UI 元件）
+  install.html        安裝教學頁
+  install.js          偵測裝置、安裝按鈕
   app.js              三步精靈流程、註冊 service worker
   sw.js               PWA 離線快取（Network First）
   manifest.webmanifest
