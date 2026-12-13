@@ -1,12 +1,14 @@
 // Service worker：讓工具可安裝、離線可用。只快取網站本身的靜態檔，不碰使用者輸入。
 // 檔案沒有內容雜湊，所以一律 Network First：上線時拿最新版並更新快取，離線時才回快取。
 // 新增或改名靜態檔時，更新 PRECACHE 並調高 VERSION。
-const VERSION = "2";
+const VERSION = "3";
 const CACHE = `gift-zhuyin-${VERSION}`;
 const PRECACHE = [
   "/",
   "/install",
   "/app.js",
+  "/config.js",
+  "/lib/labels.js",
   "/install.js",
   "/app.css",
   "/lib/initials.js",

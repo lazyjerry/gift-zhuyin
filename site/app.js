@@ -1,5 +1,7 @@
 // 三步精靈：綽號 → 禮物 → 分享給主揪。所有資料只存在頁面記憶體，關閉即消失。
 import { parseDict, toInitials, buildMessage } from "./lib/initials.js";
+import { giftStepTitle } from "./lib/labels.js";
+import config from "./config.js";
 
 // PWA：註冊失敗不影響工具本身。updateViaCache 讓瀏覽器檢查 sw.js 更新時不吃 HTTP 快取。
 if ("serviceWorker" in navigator) {
@@ -13,6 +15,8 @@ const steps = ["step1-title", "step2-title", "step3-title"].map(
 const note = $("result-note");
 const nickname = $("nickname");
 const gift = $("gift");
+
+$("step2-title").textContent = giftStepTitle(config.priceLimit);
 
 const dictReady = fetch("data/initials-dict.txt")
   .then((res) => {
