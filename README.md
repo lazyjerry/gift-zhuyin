@@ -1,12 +1,12 @@
 # 交換禮物注音提示
 
-把想要的禮物轉成開頭注音，產生一段提示文字交給交換禮物的主揪。主揪拿到「小明 想要的禮物是：ㄌㄧㄦㄐ！」，猜得到方向卻不會被爆雷。
+把想要的禮物轉成開頭注音，產生一段提示文字分享給交換禮物的主揪。主揪拿到「小明 想要的禮物是：ㄌㄧㄦㄐ！」，猜得到方向卻不會被爆雷。
 
 線上網址：<https://gift-zhuyin.pages.dev/>
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/lazyjerry/gift-zhuyin)
 
-![第三步：產生給主揪的文字](docs/screenshots/step3-desktop.png)
+![第三步：分享給主揪的文字](docs/screenshots/step3-desktop.png)
 
 ## 功能
 
@@ -14,9 +14,11 @@
 
 1. 輸入參加者名字或綽號。
 2. 輸入禮物名稱，每個中文字換成開頭注音；英文與數字原樣保留。破音字依詞語讀音判斷，例如「銀行」是 ㄧㄏ。
-3. 產生 `{綽號} 想要的禮物是：{開頭注音}！`，可一鍵複製給主揪，並提示自己記下實際禮物名稱。
+3. 產生 `{綽號} 想要的禮物是：{開頭注音}！`，用系統分享面板傳給主揪（瀏覽器不支援分享時改為複製），並提示自己記下實際禮物名稱。
 
 字典查不到的罕用字會原樣保留，並在結果下方提醒。
+
+可安裝成 PWA（App 名稱「交換禮物工具」），安裝後離線也能轉換。
 
 ## 截圖
 
@@ -24,7 +26,7 @@
 |---|---|
 | ![第一步：輸入綽號](docs/screenshots/step1-desktop.png) | ![第二步：輸入禮物名稱](docs/screenshots/step2-desktop.png) |
 
-| 3. 複製給主揪（桌機） | 3. 複製給主揪（手機） |
+| 3. 分享給主揪（桌機） | 3. 分享給主揪（手機） |
 |---|---|
 | ![第三步桌機版](docs/screenshots/step3-desktop.png) | ![第三步手機版](docs/screenshots/step3-mobile.png) |
 
@@ -32,6 +34,7 @@
 
 - 轉換在瀏覽器裡完成，不傳送輸入內容，沒有資料庫、沒有追蹤碼。
 - 不使用 localStorage 或 cookie，關閉或重新整理頁面後資料即消失。
+- Service worker 只快取網站本身的靜態檔與字典，不快取任何輸入內容。
 
 ## 本機開發
 
@@ -51,6 +54,12 @@ npm run dict:build -- <zhuyin-dict.txt 路徑> site/data/initials-dict.txt
 ```
 
 格式：`#C` 段是「字、詞頻、最常用讀音的開頭注音」，`#P` 段是「詞、詞頻、每個字的開頭注音」。
+
+## 重產 icon
+
+```sh
+python3 scripts/build-icons.py   # 輸出到 site/icons/，需要 Playwright
+```
 
 ## 部署
 
@@ -77,11 +86,15 @@ npx wrangler pages deploy site --project-name <專案名稱> --branch main
 ```text
 site/
   index.html          頁面（Jerry UI 元件）
-  app.js              三步精靈流程
+  app.js              三步精靈流程、註冊 service worker
+  sw.js               PWA 離線快取（Network First）
+  manifest.webmanifest
+  icons/              PWA icon（scripts/build-icons.py 產生）
   lib/initials.js     禮物名稱 → 開頭注音、產生提示文字
   data/initials-dict.txt
   jerry-ui.css / jerry-ui.js / jerry.png   Jerry UI 固定檔
 scripts/build-dict.mjs  字典產生腳本
+scripts/build-icons.py  icon 產生腳本
 tests/                  轉換邏輯測試
 ```
 
