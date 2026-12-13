@@ -1,7 +1,7 @@
 /*
  * jerry-ui.css — Jerry 風格元件庫（固定樣式，整檔複製到專案，不在專案內修改）
  *
- * 版本：2.2.0
+ * 版本：2.3.0
  * 索引：templates/index.md（元件編號、頁型、硬規則）
  *
  * 外觀只有一套：
@@ -147,6 +147,8 @@ a { color: var(--coral-ink); text-underline-offset: 3px; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: var(--space-2); }
 .site-foot p { margin: 0; }
 .site-foot.is-mono { color: var(--ink-2); font: var(--fs-2xs)/1.6 var(--mono); letter-spacing: 0.08em; text-align: center; text-transform: uppercase; }
+.site-foot.is-mono a { color: inherit; }
+.site-foot.is-mono a::before { content: "·"; display: inline-block; margin: 0 0.6em; }
 
 /* ===== L4 卡片格線 ===== */
 .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-bottom: var(--space-6); }

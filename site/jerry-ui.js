@@ -1,5 +1,5 @@
 // jerry-ui.js — Jerry 風格元件庫的共用互動（固定檔，整檔複製到專案，不在專案內修改）
-// 版本：2.2.0　索引：templates/index.md
+// 版本：2.3.0　索引：templates/index.md
 // 全部是漸進增強：沒有 JS 時頁面仍可閱讀與操作。
 (() => {
   // D1 對話框：<head> 已用內嵌腳本加上 has-dialog；這裡補一次，避免漏貼。
